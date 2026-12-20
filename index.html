@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vialitika, presentación premium</title>
+<meta name="claude:search" content="Presentación animada e interactiva de Vialitika, un servicio premium de asistencia vial con grúa, mecánico, batería y llanta. Recorre la app del miembro, la app del operador certificado y el centro de operación dentro de teléfonos y un tablero simulados. Estética negra con dorado amarillo y modo presentación automático con subtítulos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070707;--p1:#0f0f10;--p2:#151516;--p3:#1c1c1e;--hl:rgba(255,255,255,.07);--hl2:rgba(255,255,255,.12);--ink:#f3f1ea;--mute:#8d8a83;--y:#F5C518;--y2:#FFE27A;--y3:#C79A0A;--ok:#7fd8a4;--re:#e8604c;--gold:linear-gradient(135deg,#FFE88A 0%,#F5C518 45%,#C79A0A 100%)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:1.5px solid var(--y);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.mi{font-family:Michroma,Manrope,sans-serif;font-weight:400}
+.wm{font-family:Michroma,sans-serif;letter-spacing:.16em;font-size:15px}
+.wm b{font-weight:400;color:var(--y)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:40px;height:40px;flex:none}
+
+/* hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;overflow:hidden;background:radial-gradient(700px 520px at 74% 46%,rgba(245,197,24,.13),transparent 65%),var(--bg)}
+.hero:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 119px,rgba(255,255,255,.025) 119px 120px);pointer-events:none;mask:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.hero header{padding:26px 0;position:relative;z-index:2}
+.hero header .wrap{display:flex;justify-content:space-between;align-items:center}
+.hero header span{font-size:13px;color:var(--mute)}
+.hero .in{flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;position:relative;z-index:2;padding-bottom:60px}
+.hero h1{font:300 clamp(40px,5.6vw,72px)/1.04 Manrope;letter-spacing:-.03em;margin:0 0 22px}
+.hero h1 em{font-style:normal;font-weight:700;background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#bdb9b0;font-size:18px;max-width:52ch;margin:0 0 34px;font-weight:400}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:15px;transition:.25s}
+.btn.pri{background:var(--y);color:#0a0a0a}
+.btn.pri:hover{background:var(--y2)}
+.btn.sec{border:1px solid var(--hl2);color:var(--ink)}
+.btn.sec:hover{border-color:var(--y)}
+.feats{display:flex;gap:28px;margin-top:46px;flex-wrap:wrap}
+.feats div{border-left:1px solid var(--hl2);padding-left:14px}
+.feats b{display:block;font:400 20px Michroma;color:var(--y)}
+.feats span{font-size:13px;color:var(--mute)}
+.mark{justify-self:center;width:min(100%,400px);aspect-ratio:1;position:relative}
+.mark svg{width:100%;height:100%;filter:drop-shadow(0 40px 80px rgba(245,197,24,.18))}
+.mark .draw{stroke-dasharray:200;stroke-dashoffset:200;animation:draw 1.8s .3s cubic-bezier(.6,0,.2,1) forwards}
+.mark .fade{opacity:0;animation:fi 1s 1.4s forwards}
+.mark .pinA{transform-origin:91px 40px;transform:translateY(-14px);opacity:0;animation:pin .8s 1.7s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fi{to{opacity:1}}
+@keyframes pin{to{transform:none;opacity:1}}
+.rise{opacity:0;transform:translateY(16px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* nav */
+.bar{position:sticky;top:0;z-index:20;background:rgba(7,7,7,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--hl)}
+.bar .wrap{display:flex;gap:4px;align-items:center;min-height:68px;overflow-x:auto}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;font-weight:500;font-size:15px;color:var(--mute);white-space:nowrap;transition:.2s}
+.tab.on{color:var(--ink);background:var(--p3)}
+.tab.on:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--y);margin-right:9px;vertical-align:2px}
+.bar .sp{flex:1}
+.bar .btn{min-height:44px;font-size:14px;white-space:nowrap}
+
+section.view{display:none;padding:72px 0 88px}
+section.view.on{display:block;animation:fi .5s}
+.vh{margin-bottom:44px;max-width:720px}
+.vh small{color:var(--y);font-size:14px;font-weight:600}
+.vh h2{font:300 clamp(30px,3.8vw,46px)/1.08 Manrope;letter-spacing:-.025em;margin:8px 0 12px}
+.vh h2 b{font-weight:700}
+.vh p{margin:0;color:var(--mute);font-size:17px}
+.stage{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:64px;align-items:start}
+
+/* phone */
+.phone{width:364px;max-width:100%;height:748px;margin:0 auto;border-radius:56px;padding:11px;background:linear-gradient(160deg,#3a3a3c,#141415 30%,#0c0c0d 70%,#2c2c2e);box-shadow:0 50px 100px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06),0 0 160px rgba(245,197,24,.07);position:relative}
+.screen{position:relative;height:100%;border-radius:46px;overflow:hidden;background:#0a0a0b}
+.notch{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:108px;height:31px;background:#000;border-radius:20px;z-index:9}
+.sb{position:absolute;top:0;left:0;right:0;height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-size:13px;font-weight:600;z-index:8}
+.scr{position:absolute;inset:0;padding:60px 18px 20px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:scale(.985);filter:blur(4px);transition:opacity .5s,transform .5s,filter .5s;pointer-events:none;overflow:hidden}
+.scr.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+.scr.map-bg{padding-top:0}
+.top{display:flex;align-items:center;gap:12px}
+.back{width:36px;height:36px;border-radius:50%;border:1px solid var(--hl2);display:grid;place-items:center;flex:none;font-size:18px}
+.top h3{margin:0;font:600 16px Manrope}
+.card{background:var(--p1);border:1px solid var(--hl);border-radius:20px;padding:14px}
+.k{font-size:11.5px;color:var(--mute)}
+.big{font:600 21px/1.2 Manrope;letter-spacing:-.01em}
+.num{font:400 20px Michroma;letter-spacing:.02em}
+.row{display:flex;align-items:center;gap:10px}
+.row.sb2{justify-content:space-between}
+.go{width:100%;min-height:54px;border-radius:16px;background:var(--y);color:#0a0a0a;font-weight:700;font-size:15px;margin-top:auto;transition:.2s}
+.go:hover{background:var(--y2)}
+.go.ghost{background:transparent;border:1px solid var(--hl2);color:var(--ink)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sv{display:flex;flex-direction:column;align-items:center;gap:7px;padding:13px 4px;border-radius:16px;background:var(--p2);border:1px solid var(--hl);font-size:11.5px;font-weight:500;color:#cfcbc2;transition:.2s}
+.sv svg{width:24px;height:24px;color:#e9e5da}
+.sv.on{border-color:var(--y);background:linear-gradient(180deg,rgba(245,197,24,.12),rgba(245,197,24,.02));color:var(--ink)}
+.sv.on svg{color:var(--y)}
+.inp{display:flex;align-items:center;gap:10px;padding:12px;border-radius:14px;background:var(--p2);font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.d-y{background:var(--y);box-shadow:0 0 0 4px rgba(245,197,24,.18)}
+.d-w{background:transparent;border:2px solid #ddd}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--hl2);color:#d8d4ca}
+.tag.y{border-color:rgba(245,197,24,.45);color:var(--y)}
+.tag.ok{border-color:rgba(127,216,164,.4);color:var(--ok)}
+.tag.re{border-color:rgba(232,96,76,.5);color:var(--re)}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:#1d1c19;color:var(--y);border:1px solid rgba(245,197,24,.3);flex:none}
+.member{position:relative;overflow:hidden;border-radius:20px;padding:14px 16px;background:linear-gradient(120deg,#16140d,#0d0d0d 60%);border:1px solid rgba(245,197,24,.28)}
+.member:after{content:"";position:absolute;top:-40%;left:-30%;width:40%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,232,138,.12),transparent);transform:rotate(20deg);animation:shine 5s infinite}
+@keyframes shine{0%{left:-40%}40%,100%{left:120%}}
+.prov{display:flex;gap:12px;align-items:center;padding:12px;border-radius:18px;background:var(--p1);border:1px solid var(--hl);text-align:left;width:100%;transition:.2s}
+.prov.on{border-color:var(--y);background:linear-gradient(180deg,rgba(245,197,24,.08),rgba(245,197,24,.01))}
+.prov .pr{margin-left:auto;font:400 15px Michroma}
+.unit{flex:1;text-align:left;padding:13px;border-radius:16px;background:var(--p2);border:1px solid var(--hl);transition:.2s}
+.unit.on{border-color:var(--y)}
+.unit svg{width:30px;height:30px;color:var(--y)}
+.li{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;color:#cfcbc2}
+.sheet{margin-top:auto;background:rgba(12,12,13,.97);border-radius:28px 28px 0 0;margin:auto -18px -20px;padding:12px 18px 20px;display:flex;flex-direction:column;gap:11px;border-top:1px solid var(--hl2);position:relative;z-index:2;backdrop-filter:blur(10px)}
+.sheet:before{content:"";width:36px;height:4px;border-radius:4px;background:#333;align-self:center}
+.mapbox{position:absolute;inset:0;z-index:0}
+.mapbox svg{width:100%;height:100%;display:block}
+.pin{display:flex;gap:6px}
+.pin b{width:32px;height:40px;border-radius:10px;border:1px solid rgba(245,197,24,.35);display:grid;place-items:center;font:400 17px Michroma;color:var(--y)}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.acts button{min-height:44px;border-radius:14px;border:1px solid var(--hl2);font-weight:600;font-size:13px}
+.acts .sos{border-color:rgba(232,96,76,.5);color:var(--re)}
+.stars{display:flex;justify-content:center;gap:4px}
+.stars button{font-size:28px;line-height:1;color:#333;min-width:40px;min-height:44px;transition:.2s}
+.stars button.on{color:var(--y)}
+.ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ph div{aspect-ratio:1;border-radius:14px;background:linear-gradient(135deg,#1c1a14,#0f0f0f);border:1px solid var(--hl);display:grid;place-items:end start;padding:8px;color:#bcb6a5;font-size:10.5px}
+.ring{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--y) var(--a,70%),#232325 0);position:relative}
+.ring:after{content:"";position:absolute;inset:3px;border-radius:50%;background:#0c0c0d}
+.ring span{position:relative;z-index:1;font:400 15px Michroma}
+.tabbar{display:flex;justify-content:space-around;padding:8px;border-radius:20px;background:var(--p1);border:1px solid var(--hl)}
+.tabbar i{width:44px;height:36px;border-radius:12px;display:grid;place-items:center;color:#666}
+.tabbar i.on{color:var(--y)}
+.tabbar svg{width:20px;height:20px}
+.toggle{width:52px;height:30px;border-radius:30px;background:#2a2a2c;position:relative;flex:none;transition:.25s}
+.toggle:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#f3f1ea;transition:.25s}
+.toggle.on{background:var(--y)}
+.toggle.on:after{left:25px;background:#0a0a0a}
+.radar{width:170px;height:170px;border-radius:50%;margin:0 auto;position:relative;display:grid;place-items:center}
+.radar:before,.radar:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--y);animation:pulse 2.6s infinite ease-out;opacity:0}
+.radar:after{animation-delay:1.3s}
+@keyframes pulse{0%{transform:scale(.35);opacity:.8}100%{transform:scale(1);opacity:0}}
+.radar i{width:70px;height:70px;border-radius:50%;border:1px solid rgba(245,197,24,.5);background:#111;display:grid;place-items:center;color:var(--y)}
+.radar svg{width:32px;height:32px}
+.timer{height:3px;border-radius:3px;background:#232325;overflow:hidden}
+.timer i{display:block;height:100%;background:var(--y);width:100%;transition:width 1s linear}
+.bars{display:flex;align-items:end;gap:9px;height:110px;padding-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:end;font-size:10.5px;color:var(--mute)}
+.bars i{width:100%;border-radius:5px;background:#232325;transition:height .8s cubic-bezier(.2,.7,.2,1)}
+.bars i.hi{background:var(--gold)}
+.chk{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;background:var(--p2);font-size:13.5px;text-align:left;width:100%;border:1px solid transparent;transition:.25s}
+.chk b{width:22px;height:22px;border-radius:50%;border:1.5px solid #444;display:grid;place-items:center;font-size:12px;flex:none;transition:.25s}
+.chk.ok{border-color:rgba(245,197,24,.25)}
+.chk.ok b{background:var(--y);border-color:var(--y);color:#0a0a0a}
+.spin{width:74px;height:74px;border-radius:50%;border:2px solid #222;border-top-color:var(--y);animation:sp 1s linear infinite;margin:0 auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* steps */
+.steps{display:flex;flex-direction:column}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;text-align:left;padding:20px 0;border-top:1px solid var(--hl);transition:.3s;opacity:.45}
+.step:last-child{border-bottom:1px solid var(--hl)}
+.step .n{font:400 15px Michroma;color:var(--mute);padding-top:3px}
+.step h3{margin:0 0 4px;font:600 19px Manrope;letter-spacing:-.01em}
+.step p{margin:0;color:var(--mute);font-size:15px;max-width:56ch}
+.step.on,.step:hover{opacity:1}
+.step.on .n{color:var(--y)}
+.hint{margin-top:18px;font-size:13px;color:var(--mute)}
+
+/* web */
+.web{border-radius:20px;border:1px solid var(--hl2);background:#0a0a0b;overflow:hidden;box-shadow:0 50px 100px rgba(0,0,0,.6)}
+.wtop{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--hl);font-size:12px;color:var(--mute)}
+.wtop i{width:10px;height:10px;border-radius:50%;background:#2a2a2c}
+.wbody{display:grid;grid-template-columns:220px minmax(0,1fr)}
+.side{padding:22px 14px;border-right:1px solid var(--hl);display:flex;flex-direction:column;gap:2px}
+.side .logo{margin:0 8px 26px}
+.side .logo svg{width:30px;height:30px}
+.side .wm{font-size:12px}
+.side a{padding:10px 12px;border-radius:10px;color:var(--mute);font-size:14px;font-weight:500}
+.side a.on{color:var(--ink);background:var(--p3)}
+.main{padding:24px;display:flex;flex-direction:column;gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{padding:16px;border-radius:16px;background:var(--p1);border:1px solid var(--hl)}
+.kpi b{display:block;font:400 22px Michroma;margin:8px 0 4px}
+.kpi small{color:var(--ok);font-weight:600;font-size:12px}
+.mrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px}
+.wmap{position:relative;border-radius:16px;overflow:hidden;background:#0c0c0d;border:1px solid var(--hl);min-height:310px}
+.wmap svg{position:absolute;inset:0;width:100%;height:100%}
+.al{display:flex;flex-direction:column;gap:8px}
+.al div{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:12px;background:var(--p2);font-size:13px;transition:.3s}
+.al button{margin-left:auto;color:var(--y);font-weight:600;font-size:13px;min-height:32px;padding:0 10px;border:1px solid rgba(245,197,24,.4);border-radius:999px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--hl)}
+td{padding:12px 10px;border-bottom:1px solid var(--hl)}
+td:last-child,th:last-child{text-align:right}
+
+/* closing */
+.close{padding:110px 0;text-align:center;border-top:1px solid var(--hl);background:radial-gradient(600px 300px at 50% 0,rgba(245,197,24,.08),transparent 70%)}
+.close svg{width:84px;height:84px}
+.close h2{font:300 clamp(30px,4vw,48px)/1.1 Manrope;letter-spacing:-.02em;margin:26px auto 14px;max-width:20ch}
+.close h2 b{font-weight:700}
+.close p{color:var(--mute);margin:0 auto 30px;max-width:56ch}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--hl);border:1px solid var(--hl);border-radius:20px;overflow:hidden;margin:56px 0 0;text-align:left}
+.pillars div{background:var(--bg);padding:24px}
+.pillars b{display:block;font-weight:600;margin-bottom:6px}
+.pillars span{color:var(--mute);font-size:14px}
+footer{border-top:1px solid var(--hl);padding:28px 0;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+
+/* captions */
+.cap{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:50;width:min(720px,92vw);padding:16px 24px 18px;border-radius:18px;background:rgba(10,10,10,.9);backdrop-filter:blur(12px);border:1px solid var(--hl2);font-size:18px;font-weight:500;text-align:center;opacity:0;transition:.5s;pointer-events:none;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.cap.on{opacity:1;transform:translate(-50%,0)}
+.cap small{display:block;color:var(--y);font-size:12px;font-weight:600;margin-bottom:4px}
+.cap i{position:absolute;left:24px;right:24px;bottom:0;height:2px;background:var(--y);transform-origin:left;transform:scaleX(0)}
+.toast{position:absolute;left:18px;right:18px;top:60px;z-index:20;padding:12px 14px;border-radius:16px;background:rgba(20,20,18,.96);border:1px solid rgba(245,197,24,.35);font-size:13px;font-weight:500;opacity:0;transform:translateY(-10px);transition:.35s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+body.pres .bar .tab:not(.on){opacity:.35}
+body.pres .vh{display:none}
+body.pres section.view{padding-top:36px}
+@media(min-width:1100px){body.pres .cap{left:auto;right:max(24px,calc((100vw - 1240px)/2 + 24px));width:min(740px,calc(100vw - 560px));transform:translateY(16px)}body.pres .cap.on{transform:none}}
+
+@media(max-width:980px){.hero .in,.stage{grid-template-columns:minmax(0,1fr)}.mark{width:min(64%,280px);order:-1}.mrow{grid-template-columns:minmax(0,1fr)}.kpis,.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}.wbody{grid-template-columns:minmax(0,1fr)}.side{display:none}.hero{min-height:auto}}
+@media(max-width:400px){.phone{height:710px;border-radius:48px}.screen{border-radius:38px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.mark .draw{stroke-dashoffset:0}.mark .fade,.mark .pinA,.rise{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE88A"/><stop offset=".5" stop-color="#F5C518"/><stop offset="1" stop-color="#C79A0A"/></linearGradient></defs>
+  <symbol id="logo" viewBox="0 0 120 120"><rect x="2" y="2" width="116" height="116" rx="30" fill="#0b0b0c" stroke="url(#gd)" stroke-width="1.6"/><path d="M24 30H41L63 84L57.5 95Z" fill="url(#gd)"/><path d="M58 93C65 73 74 56 87 43" stroke="url(#gd)" stroke-width="18" fill="none"/><path d="M58 93C65 73 74 56 87 43" stroke="#0b0b0c" stroke-width="11" fill="none"/><path d="M61 86C67 71 75 58 85 46" stroke="#F5C518" stroke-width="1.8" stroke-dasharray="4.5 4" fill="none"/><path d="M91 14a11 11 0 0 1 11 11c0 8-11 18-11 18s-11-10-11-18a11 11 0 0 1 11-11z" fill="url(#gd)"/><circle cx="91" cy="25" r="4" fill="#0b0b0c"/></symbol>
+  <symbol id="i-tow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17v-5h9V8h4l3 4h3v5"/><path d="M5 17h-.5M9 17h6M20 17h1"/><circle cx="7" cy="17" r="2"/><circle cx="17.5" cy="17" r="2"/><path d="M11 8 6 3.5 3 7.5M3 7.5v2"/></g></symbol>
+  <symbol id="i-wr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M14.5 6.5a4 4 0 0 0 5 5L21 13l-7.5 7.5-4-4L17 9M3.5 3.5l6.5 6.5M3 7.5 7.5 3"/></symbol>
+  <symbol id="i-bat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M7 7V5h3v2M14 7V5h3v2M12.8 10l-2.6 4h3l-2 3.5"/></g></symbol>
+  <symbol id="i-tire" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 6.5v4M12 13.5v4M6.5 12h4M13.5 12h4"/></g></symbol>
+  <symbol id="i-gas" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h14M5 10h10M15 8l3 3v7a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M17 6l3 3M14.5 8.5l2 2"/></g></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/></symbol>
+  <symbol id="i-wal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M16 13h2M3 10h18"/></g></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M6 3h8l4 4v14H6zM9 12h6M9 16h6"/></symbol>
+  <symbol id="i-usr" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6zM8.5 12l2.5 2.5 4.5-5"/></symbol>
+</svg>
+
+<section class="hero" id="top">
+  <header><div class="wrap"><div class="logo"><svg><use href="#logo"/></svg><span class="wm">VIALI<b>TIKA</b></span></div><span>Asistencia vial premium · CDMX</span></div></header>
+  <div class="wrap in">
+    <div>
+      <h1 class="rise" style="animation-delay:.2s">Cuando el camino se detiene, <em>nosotros llegamos.</em></h1>
+      <p class="rise" style="animation-delay:.45s">Grúa, mecánico, batería y llanta con operadores certificados, precio cerrado y seguimiento en vivo. Una experiencia de concierge para quien no puede quedarse esperando.</p>
+      <div class="cta rise" style="animation-delay:.7s">
+        <button class="btn pri" id="play">Ver presentación</button>
+        <button class="btn sec" id="explore">Explorar la app</button>
+      </div>
+      <div class="feats rise" style="animation-delay:.95s">
+        <div><b>14 min</b><span>tiempo medio de llegada</span></div>
+        <div><b>24/7</b><span>concierge humano</span></div>
+        <div><b>100%</b><span>operadores verificados</span></div>
+      </div>
+    </div>
+    <div class="mark">
+      <svg viewBox="0 0 120 120">
+        <rect class="fade" x="2" y="2" width="116" height="116" rx="30" fill="#0b0b0c"/>
+        <rect class="draw" x="2" y="2" width="116" height="116" rx="30" fill="none" stroke="url(#gd)" stroke-width="1.2" pathLength="200"/>
+        <path class="fade" d="M24 30H41L63 84L57.5 95Z" fill="url(#gd)"/>
+        <path class="draw" d="M58 93C65 73 74 56 87 43" stroke="url(#gd)" stroke-width="18" fill="none" pathLength="200"/>
+        <path class="fade" d="M58 93C65 73 74 56 87 43" stroke="#0b0b0c" stroke-width="11" fill="none"/>
+        <path class="fade" d="M61 86C67 71 75 58 85 46" stroke="#F5C518" stroke-width="1.8" stroke-dasharray="4.5 4" fill="none"/>
+        <g class="pinA"><path d="M91 14a11 11 0 0 1 11 11c0 8-11 18-11 18s-11-10-11-18a11 11 0 0 1 11-11z" fill="url(#gd)"/><circle cx="91" cy="25" r="4" fill="#0b0b0c"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<nav class="bar" id="bar">
+  <div class="wrap">
+    <button class="tab on" data-tab="cliente">App del miembro</button>
+    <button class="tab" data-tab="operador">App del operador</button>
+    <button class="tab" data-tab="control">Centro de operación</button>
+    <span class="sp"></span>
+    <button class="btn sec" id="play2">Modo presentación</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<section class="view on" id="v-cliente">
+  <div class="vh"><small>App del miembro</small><h2>Seis toques entre <b>el problema y la tranquilidad</b></h2><p>Toca los botones dentro del teléfono como lo haría el cliente, o salta a cualquier paso desde la lista.</p></div>
+  <div class="stage">
+    <div class="phone"><div class="screen" id="cPhone">
+      <div class="notch"></div><div class="sb"><span>12:48</span><span>5G ▮▮▮</span></div>
+      <div class="toast" id="cToast"></div>
+
+      <div class="scr on" data-s="0">
+        <div class="row sb2">
+          <div><div class="k">Buenas tardes</div><b style="font-size:17px">Ana Martínez</b></div>
+          <div class="av">AM</div>
+        </div>
+        <div class="member">
+          <div class="row sb2"><span class="wm" style="font-size:10px">VIALI<b>TIKA</b> BLACK</span><span class="tag y">Miembro</span></div>
+          <div class="row sb2" style="margin-top:10px"><div><div class="k">Cobertura activa</div><b style="font-size:14px">BMW X3 · 2023</b></div><div style="text-align:right"><div class="k">Servicios incluidos</div><b class="num" style="font-size:14px">3 / 4</b></div></div>
+        </div>
+        <div class="card">
+          <div class="big" style="margin:0 0 12px">¿En qué te ayudamos?</div>
+          <div class="grid3" id="cSvc"></div>
+        </div>
+        <div class="inp"><span class="dot d-y"></span><div><div class="k">Estás en</div>Av. Insurgentes Sur 1602</div></div>
+        <div class="row" style="font-size:12px;color:var(--mute)"><svg width="16" height="16" style="color:var(--y)"><use href="#i-shield"/></svg>8 operadores certificados a menos de 10 min</div>
+        <button class="go" data-go="c1">Solicitar asistencia</button>
+      </div>
+
+      <div class="scr map-bg" data-s="1">
+        <div class="mapbox" data-map="route"></div>
+        <div class="top" style="position:relative;z-index:2;margin-top:60px"><button class="back" data-go="c0" aria-label="Atrás" style="background:rgba(10,10,10,.8)">‹</button><h3>Tu traslado</h3></div>
+        <div class="card" style="position:relative;z-index:2;background:rgba(12,12,13,.92)">
+          <div class="row"><span class="dot d-y"></span><div><div class="k">Origen</div><b style="font-size:14px">Av. Insurgentes Sur 1602</b></div></div>
+          <div style="width:1px;height:14px;background:#333;margin:4px 0 4px 3.5px"></div>
+          <div class="row"><span class="dot d-w"></span><div><div class="k">Destino · 15 km</div><b style="font-size:14px">Agencia BMW Coyoacán</b></div></div>
+        </div>
+        <div class="sheet">
+          <div class="row sb2"><b>Unidad recomendada</b><span class="tag">SUV · 1.9 t</span></div>
+          <div class="row" id="cUnits">
+            <button class="unit on"><svg><use href="#i-tow"/></svg><b style="display:block;font-size:14px;margin-top:4px">Plataforma</b><div class="k">Eslingas suaves, sin rayones</div><b class="num" style="font-size:13px">$1,250</b></button>
+            <button class="unit"><svg><use href="#i-tow"/></svg><b style="display:block;font-size:14px;margin-top:4px">Plataforma baja</b><div class="k">Para autos deportivos</div><b class="num" style="font-size:13px">$1,480</b></button>
+          </div>
+          <div class="k">Solo mostramos unidades aptas para tu vehículo.</div>
+          <button class="go" data-go="c2">Ver operadores</button>
+        </div>
+      </div>
+
+      <div class="scr" data-s="2">
+        <div class="top"><button class="back" data-go="c1" aria-label="Atrás">‹</button><h3>Operadores certificados</h3></div>
+        <div class="k">Seleccionados por llegada, calificación y cuidado del vehículo.</div>
+        <div id="cProv" style="display:flex;flex-direction:column;gap:8px"></div>
+        <button class="go" data-go="c3" id="cProvGo">Continuar</button>
+      </div>
+
+      <div class="scr" data-s="3">
+        <div class="top"><button class="back" data-go="c2" aria-label="Atrás">‹</button><h3>Confirma tu servicio</h3></div>
+        <div class="card row"><div class="av" id="cPayAv">GV</div><div><b style="font-size:14px" id="cPayName">Grúas Del Valle</b><div class="k">Plataforma · llega en 9 min</div></div><span class="tag ok" style="margin-left:auto">Certificado</span></div>
+        <div class="card">
+          <b style="font-size:14px">Desglose</b>
+          <div class="li" style="margin-top:6px"><span>Tarifa base</span><span>$650.00</span></div>
+          <div class="li"><span>Traslado 15 km</span><span>$450.00</span></div>
+          <div class="li"><span>Maniobra con eslingas suaves</span><span>$150.00</span></div>
+          <div class="li"><span>Beneficio Black</span><span style="color:var(--y)">Incluido</span></div>
+          <div class="row sb2" style="border-top:1px solid var(--hl);margin-top:10px;padding-top:10px"><b>Total</b><span class="num" id="cTotal">$1,250</span></div>
+          <div class="k" style="margin-top:4px">Precio cerrado, sin sorpresas por tráfico.</div>
+        </div>
+        <div class="card row sb2" style="padding:12px 14px"><span style="font-size:13px">Visa Infinite •••• 4821</span><span class="tag">Cambiar</span></div>
+        <div class="row" style="font-size:12px;color:var(--mute)"><svg width="16" height="16" style="color:var(--y)"><use href="#i-shield"/></svg>Tu vehículo está asegurado hasta $500,000 durante el traslado</div>
+        <button class="go" data-go="c4" id="cPayGo">Confirmar · $1,250</button>
+      </div>
+
+      <div class="scr map-bg" data-s="4">
+        <div class="mapbox" data-map="track"></div>
+        <div id="cSearch" style="position:absolute;inset:0;z-index:5;background:rgba(8,8,8,.94);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;text-align:center;padding:30px">
+          <div class="spin"></div><b class="big">Confirmando a tu operador</b><div class="k">Tu concierge está al pendiente del servicio</div>
+        </div>
+        <div class="sheet">
+          <div class="row sb2">
+            <div><span class="tag y" id="cState">En camino</span><div class="big" style="margin-top:8px" id="cEta">Llega en 7 min</div><div class="k" id="cDist">2.3 km de distancia</div></div>
+            <div class="ring" id="cRing"><span id="cRingN">7'</span></div>
+          </div>
+          <div class="card row" style="padding:11px"><div class="av">JR</div><div><b style="font-size:14px">Jorge Ramírez</b><div class="k">4.9 ★ · Plataforma Isuzu · MX-482-K</div></div></div>
+          <div class="card row sb2" style="padding:11px"><div class="k">Código de llegada<br>Compártelo al verlo</div><div class="pin"><b>4</b><b>8</b><b>2</b><b>7</b></div></div>
+          <div class="acts"><button>Concierge</button><button>Llamar</button><button class="sos">SOS</button></div>
+          <button class="go" data-go="c5" id="cArrGo" style="display:none">Ver resumen del servicio</button>
+        </div>
+      </div>
+
+      <div class="scr" data-s="5">
+        <div style="text-align:center;margin-top:8px">
+          <div style="width:60px;height:60px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;border:1px solid var(--y);color:var(--y);font-size:24px">✓</div>
+          <div class="big">Tu BMW llegó a la agencia</div><div class="k">Servicio VK-20418 · 13:28</div>
+        </div>
+        <div class="card"><b style="font-size:14px">Evidencias</b><div class="ph" style="margin-top:8px"><div>Recepción</div><div>Traslado</div><div>Entrega</div></div><div class="k" style="margin-top:8px">Fotos con hora y ubicación certificadas</div></div>
+        <div class="card" style="text-align:center"><b style="font-size:14px">¿Cómo fue tu experiencia con Jorge?</b><div class="stars" id="cStars"></div></div>
+        <div class="card row sb2"><span style="font-size:13px">Factura CFDI enviada a tu correo</span><span class="num" style="font-size:13px">$1,250</span></div>
+        <button class="go" id="cRate">Enviar calificación</button>
+      </div>
+    </div></div>
+    <div><div class="steps" id="cSteps"></div><p class="hint">Datos de ejemplo para la demo.</p></div>
+  </div>
+</section>
+
+<section class="view" id="v-operador">
+  <div class="vh"><small>App del operador</small><h2>Herramientas profesionales para <b>operadores certificados</b></h2><p>Disponibilidad, solicitudes con temporizador, navegación, evidencias obligatorias e ingresos claros.</p></div>
+  <div class="stage">
+    <div class="phone"><div class="screen" id="pPhone">
+      <div class="notch"></div><div class="sb"><span>12:49</span><span>5G ▮▮▮</span></div>
+      <div class="toast" id="pToast"></div>
+
+      <div class="scr on" data-s="0">
+        <div class="card row sb2"><div><b>Disponible</b><div class="k">Plataforma · MX-482-K</div></div><button class="toggle on" id="pTog" aria-label="Disponible"></button></div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px;text-align:center">
+          <div class="radar"><i><svg><use href="#i-tow"/></svg></i></div>
+          <div><div class="big">Buscando servicios cerca</div><div class="k">Zona Benito Juárez · nivel Oro</div></div>
+        </div>
+        <div class="tabbar"><i class="on"><svg><use href="#i-map"/></svg></i><i><svg><use href="#i-wal"/></svg></i><i><svg><use href="#i-doc"/></svg></i><i><svg><use href="#i-usr"/></svg></i></div>
+        <button class="go" data-go="p1">Simular solicitud</button>
+      </div>
+
+      <div class="scr map-bg" data-s="1">
+        <div class="mapbox" data-map="route"></div>
+        <div class="sheet" style="border-top-color:rgba(245,197,24,.5)">
+          <div class="row sb2"><span class="tag y">Nueva solicitud · Black</span><b class="num" style="color:var(--y);font-size:15px" id="pCount">00:30</b></div>
+          <div class="timer"><i id="pBar"></i></div>
+          <div class="row sb2"><div><div class="k">Tu ganancia</div><div class="num">$1,000</div></div><div style="text-align:right"><div class="k">A recoger</div><b>2.3 km · 7 min</b></div></div>
+          <div class="card" style="padding:11px"><div class="row"><span class="dot d-y"></span><span style="font-size:13px">Av. Insurgentes Sur 1602</span></div><div class="row" style="margin-top:7px"><span class="dot d-w"></span><span style="font-size:13px">Agencia BMW Coyoacán · 15 km</span></div></div>
+          <div class="row" style="gap:6px;flex-wrap:wrap"><span class="tag">SUV 1.9 t</span><span class="tag">No enciende</span><span class="tag">Eslingas suaves</span></div>
+          <div class="row"><button class="go ghost" style="flex:1" data-go="p0">Rechazar</button><button class="go" style="flex:1.6" data-go="p2">Aceptar</button></div>
+        </div>
+      </div>
+
+      <div class="scr map-bg" data-s="2">
+        <div class="mapbox" data-map="nav"></div>
+        <div class="card" style="position:relative;z-index:2;margin-top:60px;background:rgba(12,12,13,.94);border-color:rgba(245,197,24,.35)"><div class="k">En 300 m gira a la derecha</div><div class="big" style="color:var(--y)">Av. Insurgentes Sur</div></div>
+        <div class="sheet">
+          <div class="row sb2"><div><div class="k">Rumbo al miembro</div><div class="big" id="pEta">Llegas en 7 min</div></div><span class="tag ok">Precio cerrado</span></div>
+          <div class="card row" style="padding:11px"><div class="av">AM</div><div><b style="font-size:14px">Ana Martínez · Black</b><div class="k">BMW X3 2023 · no enciende</div></div></div>
+          <div class="acts"><button>Chat</button><button>Llamar</button><button class="sos">SOS</button></div>
+          <button class="go" data-go="p3">Llegué · validar código</button>
+        </div>
+      </div>
+
+      <div class="scr" data-s="3">
+        <div class="top"><button class="back" data-go="p2" aria-label="Atrás">‹</button><h3>Servicio en curso</h3></div>
+        <div class="card row sb2"><div><div class="k">Código del miembro</div><b style="color:var(--ok)">Verificado</b></div><div class="pin"><b>4</b><b>8</b><b>2</b><b>7</b></div></div>
+        <b style="font-size:14px;margin-top:4px">Evidencias obligatorias</b>
+        <div style="display:flex;flex-direction:column;gap:8px" id="pChk"></div>
+        <div class="k">Las fotos se certifican con hora y ubicación y llegan al miembro.</div>
+        <button class="go" data-go="p4" id="pDone">Entregar vehículo</button>
+      </div>
+
+      <div class="scr" data-s="4">
+        <div class="row sb2"><h3 style="margin:0;font:600 17px Manrope">Mis ingresos</h3><span class="tag">Esta semana</span></div>
+        <div class="card">
+          <div class="k">Por liquidar</div>
+          <div class="num" style="font-size:28px;margin:4px 0" id="pTot">$12,480</div>
+          <div style="color:var(--ok);font-size:12px;font-weight:600">▲ 14% vs semana pasada</div>
+          <div class="bars" id="pBars"></div>
+        </div>
+        <div class="card">
+          <div class="li"><span>Servicios</span><b id="pSv">13</b></div>
+          <div class="li"><span>Calificación</span><b>4.9 ★</b></div>
+          <div class="li"><span>Nivel</span><b style="color:var(--y)">Oro</b></div>
+          <div class="li"><span>Próximo depósito</span><b>Lunes 28 dic</b></div>
+        </div>
+        <div class="tabbar" style="margin-top:auto"><i><svg><use href="#i-map"/></svg></i><i class="on"><svg><use href="#i-wal"/></svg></i><i><svg><use href="#i-doc"/></svg></i><i><svg><use href="#i-usr"/></svg></i></div>
+        <button class="go ghost" data-go="p0" style="margin-top:0">Volver a disponible</button>
+      </div>
+    </div></div>
+    <div><div class="steps" id="pSteps"></div><p class="hint">Datos de ejemplo para la demo.</p></div>
+  </div>
+</section>
+
+<section class="view" id="v-control">
+  <div class="vh"><small>Centro de operación</small><h2>Cada servicio, <b>bajo control en tiempo real</b></h2><p>Indicadores del día, unidades en el mapa, alertas y servicios activos. Prueba el botón Reasignar en la primera alerta.</p></div>
+  <div class="web">
+    <div class="wtop"><i></i><i></i><i></i><span style="margin-left:10px">control.vialitika.mx</span></div>
+    <div class="wbody">
+      <aside class="side">
+        <div class="logo"><svg><use href="#logo"/></svg><span class="wm">VIALI<b>TIKA</b></span></div>
+        <a class="on">Operación en vivo</a><a>Despacho</a><a>Operadores</a><a>Miembros</a><a>Finanzas</a><a>Zonas y tarifas</a><a>Concierge</a>
+      </aside>
+      <div class="main">
+        <div class="row sb2" style="flex-wrap:wrap"><div><h3 style="margin:0;font:600 20px Manrope">Operación en vivo · CDMX</h3><div class="k" id="wUpd">Domingo 20 dic · actualizado hace 1 s</div></div><span class="tag ok">Sistema estable</span></div>
+        <div class="kpis" id="wKpi"></div>
+        <div class="mrow">
+          <div class="wmap"><svg id="wMap" viewBox="0 0 600 320" preserveAspectRatio="xMidYMid slice"></svg></div>
+          <div class="card"><b>Alertas</b><div class="al" id="wAl" style="margin-top:12px"></div></div>
+        </div>
+        <div class="card" style="overflow-x:auto"><b>Servicios activos</b>
+          <table style="margin-top:8px"><thead><tr><th>Folio</th><th>Miembro</th><th>Operador</th><th>Servicio</th><th>Estado</th><th>Monto</th></tr></thead><tbody id="wTb"></tbody></table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="hint">Datos de ejemplo para la demo.</p>
+</section>
+</main>
+
+<section class="close" id="close">
+  <div class="wrap">
+    <svg><use href="#logo"/></svg>
+    <h2>Asistencia vial con <b>estándar premium.</b></h2>
+    <p>Operadores certificados, precio cerrado, vehículo asegurado y un concierge humano de principio a fin.</p>
+    <button class="btn pri" id="play3">Ver presentación otra vez</button>
+    <div class="pillars">
+      <div><b>Operadores certificados</b><span>Verificación de identidad, unidad, póliza y capacitación en manejo de alta gama.</span></div>
+      <div><b>Precio cerrado</b><span>El miembro ve el total antes de confirmar. Sin cargos sorpresa.</span></div>
+      <div><b>Seguimiento en vivo</b><span>Ubicación, código de llegada y evidencias certificadas en cada paso.</span></div>
+      <div><b>Concierge 24/7</b><span>Una persona real acompaña cada servicio, de día o de noche.</span></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><div class="logo"><svg style="width:28px;height:28px"><use href="#logo"/></svg><span class="wm" style="font-size:12px">VIALI<b>TIKA</b></span></div><span>Prototipo navegable · diciembre 2026</span></div></footer>
+
+<div class="cap" id="cap"><small id="capT"></small><span id="capX"></span><i id="capBar"></i></div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ico=id=>`<svg viewBox="0 0 24 24"><use href="#${id}"/></svg>`;
+const SV=[["Grúa","i-tow"],["Mecánico","i-wr"],["Batería","i-bat"],["Llanta","i-tire"],["Gasolina","i-gas"],["Cerrajería","i-key"]];
+$('#cSvc').innerHTML=SV.map(([n,i],k)=>`<button class="sv${k?'':' on'}">${ico(i)}${n}</button>`).join('');
+$('#cSvc').addEventListener('click',e=>{const b=e.target.closest('.sv');if(b)$$('#cSvc .sv').forEach(x=>x.classList.toggle('on',x===b))});
+$('#cUnits').addEventListener('click',e=>{const b=e.target.closest('.unit');if(b)$$('#cUnits .unit').forEach(x=>x.classList.toggle('on',x===b))});
+
+const PV=[["GV","Grúas Del Valle",4.9,312,9,1250],["RE","Rescate Express Norte",4.8,188,12,1250],["PZ","Plataformas Zamora",4.8,240,15,1250]];
+let pSel=0;
+const drawProv=()=>{$('#cProv').innerHTML=PV.map((p,i)=>`<button class="prov${i==pSel?' on':''}" data-i="${i}"><div class="av">${p[0]}</div><div><b style="font-size:14px">${p[1]}</b><div class="k">${p[2]} ★ · ${p[3]} servicios · llega en ${p[4]} min</div>${i==0?'<span class="tag y" style="margin-top:6px">Recomendado</span>':''}</div><span class="pr">${p[4]}'</span></button>`).join('');
+ const p=PV[pSel];$('#cProvGo').textContent='Continuar con '+p[1];$('#cPayName').textContent=p[1];$('#cPayAv').textContent=p[0]};
+drawProv();
+$('#cProv').addEventListener('click',e=>{const b=e.target.closest('.prov');if(b){pSel=+b.dataset.i;drawProv()}});
+
+const streets=(w,h)=>{let s=`<rect width="${w}" height="${h}" fill="#0b0b0c"/>`;for(let x=-20;x<w;x+=70)s+=`<rect x="${x}" y="0" width="8" height="${h}" fill="#141415"/>`;for(let y=20;y<h;y+=80)s+=`<rect x="0" y="${y}" width="${w}" height="8" fill="#141415"/>`;
+ s+=`<path d="M${w*.12} ${h} C ${w*.4} ${h*.6}, ${w*.5} ${h*.4}, ${w*.95} 0" stroke="#1b1b1d" stroke-width="20" fill="none"/>`;return s};
+const R='M90 640 C 120 520, 160 470, 200 420 S 270 300, 250 230 S 290 120, 300 60';
+const glow='<filter id="gl"><feGaussianBlur stdDeviation="4"/></filter>';
+const mapHTML={
+ route:()=>`<svg viewBox="0 0 342 726" preserveAspectRatio="xMidYMid slice">${glow}${streets(342,726)}<path d="${R}" stroke="#F5C518" stroke-width="8" fill="none" opacity=".35" filter="url(#gl)"/><path d="${R}" stroke="#F5C518" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="90" cy="640" r="7" fill="#F5C518" stroke="#0b0b0c" stroke-width="3"/><circle cx="300" cy="60" r="7" fill="#0b0b0c" stroke="#fff" stroke-width="2.5"/></svg>`,
+ track:()=>`<svg viewBox="0 0 342 726" preserveAspectRatio="xMidYMid slice">${glow}${streets(342,726)}<path id="trk" d="M300 60 C 290 120, 250 170, 250 230 S 210 330, 190 380" stroke="#F5C518" stroke-width="2.5" fill="none" stroke-dasharray="1 9" stroke-linecap="round"/><circle cx="190" cy="380" r="26" fill="rgba(245,197,24,.12)"/><circle cx="190" cy="380" r="7" fill="#F5C518" stroke="#0b0b0c" stroke-width="3"/><g id="truck"><circle r="20" fill="#0b0b0c" stroke="#F5C518" stroke-width="1.5"/><use href="#i-tow" x="-12" y="-12" width="24" height="24" color="#F5C518"/></g></svg>`,
+ nav:()=>`<svg viewBox="0 0 342 726" preserveAspectRatio="xMidYMid slice">${glow}${streets(342,726)}<path d="M170 700 L170 430 L250 360 L250 120" stroke="#F5C518" stroke-width="10" fill="none" opacity=".3" filter="url(#gl)"/><path d="M170 700 L170 430 L250 360 L250 120" stroke="#F5C518" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="250" cy="120" r="7" fill="#0b0b0c" stroke="#fff" stroke-width="2.5"/><path d="M170 468 l-12 24 l12 -6 l12 6z" fill="#fff"/></svg>`
+};
+$$('[data-map]').forEach(m=>m.innerHTML=mapHTML[m.dataset.map]());
+
+const CS=[["Solicita en segundos","Tu membresía y tu auto ya están registrados. Eliges el tipo de asistencia y la ubicación se detecta sola."],["Ruta y unidad adecuada","Solo ves unidades aptas para tu vehículo, con maniobras que cuidan autos de alta gama."],["Operadores certificados","Seleccionados por tiempo de llegada, calificación y cuidado del vehículo. Todos con la misma tarifa cerrada."],["Precio cerrado y asegurado","Desglose completo antes de confirmar, beneficios de tu membresía y vehículo asegurado durante el traslado."],["Seguimiento en vivo","El operador avanza en el mapa con tiempo de llegada, código de seguridad, concierge y botón SOS."],["Cierre impecable","Evidencias certificadas, factura automática y calificación que mantiene el estándar de la red."]];
+const PS=[["Disponibilidad","El operador se conecta y recibe servicios de su zona según su nivel."],["Solicitud con temporizador","Ve su ganancia, la distancia y los datos del vehículo. Tiene 30 segundos para aceptar."],["Navegación guiada","Ruta paso a paso hasta el miembro, con precio cerrado y contacto protegido."],["Código y evidencias","Valida el código del miembro y sube fotos de recepción, traslado y entrega."],["Ingresos claros","Saldo por liquidar, nivel de servicio y próximo depósito."]];
+const drawSteps=(el,arr,pre)=>el.innerHTML=arr.map((s,i)=>`<button class="step" data-go="${pre}${i}"><span class="n">0${i+1}</span><span><h3>${s[0]}</h3><p>${s[1]}</p></span></button>`).join('');
+drawSteps($('#cSteps'),CS,'c');drawSteps($('#pSteps'),PS,'p');
+
+let timers=[];
+const clearT=()=>{timers.forEach(clearInterval);timers.forEach(clearTimeout);timers=[]};
+const toast=(who,txt)=>{const t=$('#'+who+'Toast');t.textContent=txt;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)};
+function go(app,n){clearT();
+ $$(`#${app}Phone .scr`).forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+ $$(`#${app}Steps .step`).forEach((s,i)=>s.classList.toggle('on',i===n));
+ if(app==='c'&&n===4)track();
+ if(app==='p'&&n===1)countdown();
+ if(app==='p'&&n===2)navEta();
+ if(app==='p'&&n===3){ck=[0,0,0,0];renderChk()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){const v=b.dataset.go;go(v[0],+v.slice(1))}});
+
+function track(){
+ const sr=$('#cSearch'),path=$('#trk'),tr=$('#truck');sr.style.display='flex';$('#cArrGo').style.display='none';$('#cState').textContent='En camino';$('#cState').className='tag y';
+ const L=path.getTotalLength(),T=9000;let t0;
+ const place=f=>{const p=path.getPointAtLength(L*f);tr.setAttribute('transform',`translate(${p.x} ${p.y})`);const m=Math.max(0,Math.ceil(7*(1-f)));$('#cEta').textContent=m?`Llega en ${m} min`:'Jorge llegó';$('#cRingN').textContent=m+"'";$('#cRing').style.setProperty('--a',((1-f)*100)+'%');$('#cDist').textContent=(2.3*(1-f)).toFixed(1)+' km de distancia'};
+ place(0);
+ timers.push(setTimeout(()=>{sr.style.display='none';t0=performance.now();
+  const id=setInterval(()=>{const f=Math.min(1,(performance.now()-t0)/T);place(f);if(f>=1){clearInterval(id);$('#cState').textContent='En sitio';$('#cState').className='tag ok';toast('c','Jorge llegó. Comparte tu código 4827.');$('#cArrGo').style.display='block'}},40);timers.push(id)},1600));
+}
+$('#cStars').innerHTML=[1,2,3,4,5].map(i=>`<button data-r="${i}" class="on" aria-label="${i} estrellas">★</button>`).join('');
+$('#cStars').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=+b.dataset.r;$$('#cStars button').forEach((x,i)=>x.classList.toggle('on',i<r))});
+$('#cRate').addEventListener('click',()=>{toast('c','Gracias, Ana. Tu opinión mantiene el estándar Vialitika.');timers.push(setTimeout(()=>go('c',0),1900))});
+
+function countdown(){let s=30;const tick=()=>{$('#pCount').textContent='00:'+String(s).padStart(2,'0');$('#pBar').style.width=(s/30*100)+'%';if(s--<=0){clearT();go('p',0);toast('p','Solicitud reasignada a otro operador')}};tick();timers.push(setInterval(tick,1000))}
+function navEta(){let m=7;$('#pEta').textContent='Llegas en 7 min';timers.push(setInterval(()=>{if(m>1){m--;$('#pEta').textContent=`Llegas en ${m} min`}},1500))}
+const CK=["Foto de recepción del vehículo","Vehículo asegurado en plataforma","Foto de entrega en agencia","Firma del miembro"];let ck=[0,0,0,0];
+const renderChk=()=>{$('#pChk').innerHTML=CK.map((c,i)=>`<button class="chk${ck[i]?' ok':''}" data-c="${i}"><b>${ck[i]?'✓':''}</b>${c}</button>`).join('')};renderChk();
+$('#pChk').addEventListener('click',e=>{const b=e.target.closest('.chk');if(!b)return;ck[+b.dataset.c]^=1;renderChk()});
+$('#pTog').addEventListener('click',e=>e.currentTarget.classList.toggle('on'));
+const BW=[["L",30],["M",44],["M",72],["J",28],["V",90],["S",60],["D",12]];
+const drawBars=bump=>{$('#pBars').innerHTML=BW.map((b,i)=>`<div><i class="${[2,4,5].includes(i)?'hi':''}" style="height:${Math.min(100,b[1]+(bump&&i==6?30:0))}%"></i>${b[0]}</div>`).join('')};drawBars(0);
+$('#pDone').addEventListener('click',()=>{$('#pTot').textContent='$13,480';$('#pSv').textContent='14';drawBars(1);setTimeout(()=>toast('p','Servicio cerrado · +$1,000 a tu saldo'),400)});
+
+const KP=[["Servicios hoy",148,"▲ 12%"],["Llegada promedio","14 min","▼ 2 min"],["Unidades activas","63 / 81",""],["Ingreso del día",186240,"▲ 9%"]];
+const fmt=n=>typeof n=='number'?(n>9999?'$'+n.toLocaleString('es-MX'):n):n;
+const drawK=()=>$('#wKpi').innerHTML=KP.map(k=>`<div class="kpi"><span class="k">${k[0]}</span><b>${fmt(k[1])}</b><small>${k[2]}</small></div>`).join('');drawK();
+let AL;const col={re:'var(--re)',ye:'var(--y)',ok:'var(--ok)'};
+const drawA=()=>$('#wAl').innerHTML=AL.map((a,i)=>`<div><span class="dot" style="background:${col[a[0]]}"></span><span>${a[1]}</span>${a[2]?`<button data-al="${i}">Reasignar</button>`:''}</div>`).join('');
+let TB;
+const drawT=()=>$('#wTb').innerHTML=TB.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="tag ${r[4]}">${r[5]}</span></td><td>$${r[6].toLocaleString('es-MX')}</td></tr>`).join('');
+const resetW=()=>{AL=[["re","VK-20431 sin aceptar 2 min · Iztapalapa",1],["ye","3 operadores con póliza por vencer"],["ye","Zona Tlalpan con baja cobertura"],["ok","Pago conciliado · lote 1126"]];
+ TB=[["VK-20418","Ana M.","Grúas Del Valle","Grúa","y","En camino",1250],["VK-20425","Luis P.","Plataformas Zamora","Grúa","ok","En servicio",1480],["VK-20429","Carla S.","Auxilio Vial Mixcoac","Batería","","Asignado",650],["VK-20431","Sofía R.","Buscando operador","Llanta","re","Sin aceptar",520]];drawA();drawT()};resetW();
+$('#wAl').addEventListener('click',e=>{const b=e.target.closest('[data-al]');if(!b)return;AL[0]=["ok","VK-20431 reasignado a Rescate Express Norte"];TB[3]=["VK-20431","Sofía R.","Rescate Express Norte","Llanta","","Asignado",520];drawA();drawT()});
+const wm=$('#wMap');const TR=Array.from({length:12},(_,i)=>({x:40+((i*137)%520),y:30+((i*89)%260),dx:(i%2?1:-1)*(.35+i%3*.15),dy:(i%3?1:-1)*.22}));
+wm.innerHTML=streets(600,320)+'<circle cx="300" cy="160" r="26" fill="rgba(245,197,24,.1)"/><circle cx="300" cy="160" r="6" fill="#F5C518"/>'+TR.map((t,i)=>`<g id="wt${i}"><circle r="9" fill="#0b0b0c" stroke="${i==3?'#e8604c':'#F5C518'}" stroke-width="1.3"/><circle r="2.6" fill="${i==3?'#e8604c':'#F5C518'}"/></g>`).join('');
+setInterval(()=>{TR.forEach((t,i)=>{t.x+=t.dx;t.y+=t.dy;if(t.x<12||t.x>588)t.dx*=-1;if(t.y<12||t.y>308)t.dy*=-1;document.getElementById('wt'+i).setAttribute('transform',`translate(${t.x} ${t.y})`)})},50);
+let sec=1;setInterval(()=>{sec=sec%5+1;$('#wUpd').textContent=`Domingo 20 dic · actualizado hace ${sec} s`;if(sec==5){KP[0][1]++;KP[3][1]+=Math.round(900+Math.random()*600);drawK()}},1000);
+
+function tab(t){$$('.tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));$$('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+t))}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>{stop();tab(b.dataset.tab)}));
+$('#explore').addEventListener('click',()=>$('#bar').scrollIntoView({behavior:'smooth'}));
+go('c',0);go('p',0);
+
+const SEQ=[
+ ['cliente','c',0,'App del miembro','Ana, miembro Black, se queda sin batería. Solicita asistencia en segundos.',4600],
+ ['cliente','c',1,'App del miembro','La app le recomienda la unidad adecuada para cuidar su vehículo.',4600],
+ ['cliente','c',2,'App del miembro','Elige entre operadores certificados, todos con precio cerrado.',4600],
+ ['cliente','c',3,'App del miembro','Ve el total antes de confirmar. Su vehículo queda asegurado en el traslado.',4600],
+ ['cliente','c',4,'App del miembro','Sigue a su operador en vivo, con código de seguridad y concierge.',11500],
+ ['cliente','c',5,'App del miembro','Recibe evidencias certificadas, su factura y califica el servicio.',4800],
+ ['operador','p',0,'App del operador','Del otro lado, Jorge, operador certificado, está disponible.',3800],
+ ['operador','p',1,'App del operador','Recibe la solicitud con su ganancia y 30 segundos para aceptar.',4600],
+ ['operador','p',2,'App del operador','Navega hasta Ana con ruta guiada y contacto protegido.',4600],
+ ['operador','p',3,'App del operador','Valida el código y sube las evidencias obligatorias.',4600],
+ ['operador','p',4,'App del operador','Al entregar, el pago se suma a su saldo de la semana.',4400],
+ ['control','w',0,'Centro de operación','Toda la red se supervisa en tiempo real.',4600],
+ ['control','w',1,'Centro de operación','Si un servicio no se acepta, se reasigna con un clic.',5000],
+ ['close','x',0,'Vialitika','Asistencia vial con estándar premium.',5500]];
+let pi=-1,pt=null;
+const cap=(t,x,ms)=>{$('#capT').textContent=t;$('#capX').textContent=x;$('#cap').classList.add('on');const b=$('#capBar');b.style.transition='none';b.style.transform='scaleX(0)';b.offsetWidth;b.style.transition=`transform ${ms}ms linear`;b.style.transform='scaleX(1)'};
+function stop(){if(pt){clearTimeout(pt);pt=null}pi=-1;$('#cap').classList.remove('on');document.body.classList.remove('pres');$('#play2').textContent='Modo presentación'}
+function next(){pi++;if(pi>=SEQ.length){stop();return}
+ const [t,app,n,ti,tx,ms]=SEQ[pi];
+ if(t==='close'){$('#close').scrollIntoView({behavior:'smooth'});$('#cap').classList.remove('on');pt=setTimeout(next,ms);return}
+ tab(t);
+ if(app==='w'){if(n===0)$('#bar').scrollIntoView({behavior:'smooth'});if(n===1)setTimeout(()=>$('#wAl [data-al]')?.click(),1200)}
+ else go(app,n);
+ if(app==='p'&&n===3)[800,1600,2400,3200].forEach((d,i)=>timers.push(setTimeout(()=>{ck[i]=1;renderChk()},d)));
+ if(app==='p'&&n===4)$('#pDone').click();
+ cap(ti,tx,ms);pt=setTimeout(next,ms)}
+function play(){stop();resetW();$('#pTot').textContent='$12,480';$('#pSv').textContent='13';drawBars(0);
+ document.body.classList.add('pres');$('#play2').textContent='Detener';$('#bar').scrollIntoView({behavior:'smooth'});setTimeout(next,700)}
+$('#play').addEventListener('click',play);$('#play3').addEventListener('click',play);
+$('#play2').addEventListener('click',()=>pt?stop():play());
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stop()});
+}
+</script>
+</body>
+</html>
